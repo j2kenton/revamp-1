@@ -89,7 +89,7 @@ export const contactFormSchema = z.object({
       `Message must not exceed ${MAX_MESSAGE_LENGTH} characters`,
     ),
   category: z.enum(['general', 'support', 'sales', 'feedback'], {
-    errorMap: () => ({ message: 'Please select a category' }),
+    error: 'Please select a category',
   }),
 });
 

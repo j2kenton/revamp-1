@@ -50,7 +50,7 @@ async function handleChatGet(
 
     if (!queryValidation.success) {
       return badRequest('Invalid query parameters', {
-        errors: queryValidation.error.errors,
+        errors: queryValidation.error.issues,
       });
     }
 
