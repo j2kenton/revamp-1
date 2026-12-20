@@ -100,8 +100,10 @@ const nextJestConfig = createJestConfig(config);
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
 const jestConfig = async () => {
   const resolved = await nextJestConfig();
-  resolved.transformIgnorePatterns = (resolved.transformIgnorePatterns ?? []).map(
-    (pattern) => pattern.replaceAll('(geist|', `(geist|${ESM_ONLY_PACKAGES.join('|')}|`),
+  resolved.transformIgnorePatterns = (
+    resolved.transformIgnorePatterns ?? []
+  ).map((pattern) =>
+    pattern.replaceAll('(geist|', `(geist|${ESM_ONLY_PACKAGES.join('|')}|`),
   );
   return resolved;
 };
