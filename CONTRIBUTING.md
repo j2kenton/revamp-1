@@ -5,13 +5,13 @@ Thanks for taking an interest. This is a personal open-source project, so small,
 ## Getting started
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 ## Before opening a pull request
 
-- Run `npm test` and `npm run lint`.
+- Run `pnpm test` and `pnpm lint`.
 
 - Keep the change scoped to one thing, and explain the why in the PR description.
 - Match the existing code style rather than reformatting unrelated code.
