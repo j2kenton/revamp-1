@@ -375,7 +375,7 @@ async function processChatStream(request: NextRequest) {
 
     if (!validation.success) {
       return badRequest('Invalid request', {
-        errors: validation.error.errors,
+        errors: validation.error.issues,
       });
     }
 
