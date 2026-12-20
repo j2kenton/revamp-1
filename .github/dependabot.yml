@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    ignore:
+      # Vercel runs this project on Node 22, so keep the Node types on 22.x.
+      # Raise this cap when the Vercel Node version moves up.
+      - dependency-name: "@types/node"
+        versions: [">=23"]
     groups:
       minor-and-patch:
         update-types:
