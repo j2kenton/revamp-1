@@ -339,6 +339,7 @@ export function useGoogleAuthState(): GoogleAuthContextValue {
       bootstrapAttemptedRef.current = true;
 
       if (bypassAuth) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time bootstrap when auth is bypassed
         setIsRestoring(false);
         restorationNeededRef.current = false;
       } else {

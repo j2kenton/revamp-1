@@ -131,6 +131,7 @@ export function useStreamingResponse(options: UseStreamingResponseOptions) {
   useEffect(() => {
     const prevChatId = previousChatIdRef.current;
     if (!chatId) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- clearing live messages when the chat changes is intended
       setLiveMessages([]);
       previousChatIdRef.current = null;
       return;
