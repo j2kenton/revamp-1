@@ -83,5 +83,29 @@ const config: Config = {
   testPathIgnorePatterns: ['/node_modules/', '/.next/', '/dist/', '/e2e/'],
 };
 
+// sanitize-html 2.19 depends on htmlparser2 12, which (with its dom* and entities
+// dependencies) ships as ES modules only. Next.js handles that, but Jest does not,
+// so these packages are transformed like Next's own transpiled packages.
+const ESM_ONLY_PACKAGES = [
+  'htmlparser2',
+  'domhandler',
+  'domutils',
+  'dom-serializer',
+  'domelementtype',
+  'entities',
+];
+
+const nextJestConfig = createJestConfig(config);
+
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
-export default createJestConfig(config);
+const jestConfig = async () => {
+  const resolved = await nextJestConfig();
+  resolved.transformIgnorePatterns = (
+    resolved.transformIgnorePatterns ?? []
+  ).map((pattern) =>
+    pattern.replaceAll('(geist|', `(geist|${ESM_ONLY_PACKAGES.join('|')}|`),
+  );
+  return resolved;
+};
+
+export default jestConfig;

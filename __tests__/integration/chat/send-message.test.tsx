@@ -38,6 +38,7 @@ function TestChat() {
   const [isStreaming, setIsStreaming] = useState(false);
 
   const handleSendMessage = async (content: string) => {
+    // eslint-disable-next-line react-hooks/purity -- runs in an event handler, not during render
     const optimisticId = `temp-${Date.now()}`;
     setMessages((prev) => [
       ...prev,
