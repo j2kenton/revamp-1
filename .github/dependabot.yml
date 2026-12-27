@@ -6,6 +6,12 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 5
     ignore:
+      # Major updates are done manually: they arrive as breaking-change PRs
+      # (often with failing previews) rather than routine bumps. Minor and
+      # patch updates still arrive, grouped. Remove this rule to resume
+      # automatic major-update PRs.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
       # Vercel runs this project on Node 22, so keep the Node types on 22.x.
       # Raise this cap when the Vercel Node version moves up.
       - dependency-name: "@types/node"
