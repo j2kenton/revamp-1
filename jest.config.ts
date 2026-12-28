@@ -102,7 +102,7 @@ const jestConfig = async () => {
   const resolved = await nextJestConfig();
   resolved.transformIgnorePatterns = (
     resolved.transformIgnorePatterns ?? []
-  ).map((pattern) =>
+  ).map((pattern: string) =>
     pattern.replaceAll('(geist|', `(geist|${ESM_ONLY_PACKAGES.join('|')}|`),
   );
   return resolved;
